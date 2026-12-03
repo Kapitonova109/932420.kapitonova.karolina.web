@@ -1,4 +1,4 @@
-/* Лабораторная работа 6, вариант 16 - Предприниматель и стартапер */
+/* Лабораторная работа 7, вариант 16 - Предприниматель и стартапер */
 
 /* Переменные: цвета и шрифты. Меняем здесь - меняется на всей странице */
 :root {
@@ -531,4 +531,57 @@ button:disabled {
 
 #temperature-result:empty {
     display: none;
+}
+
+
+/* Форма заметки и фильтр */
+#note-form, #note-filter {
+    max-width: 420px;
+}
+
+#note-form label, #note-filter label {
+    display: block;
+}
+
+#note-form input, #note-form textarea, #note-filter input {
+    width: 100%;
+    margin-bottom: 10px;
+    cursor: text;
+}
+
+.note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Карточки заметок */
+#note-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.note-card {
+    flex: 1 1 260px;
+    min-width: 0;
+    padding: 12px;
+    background-color: var(--accent);
+}
+
+.note-body {
+    white-space: pre-wrap;
+}
+
+.note-delete {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 4px 0;
+}
+
+.dark-theme .note-card {
+    background-color: #333333;
 }

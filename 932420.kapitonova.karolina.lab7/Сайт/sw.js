@@ -1,7 +1,7 @@
-const cacheName = "kapitonova-lab6-v3";
+const cacheName = "kapitonova-lab7-v1";
 const files = [
     "/", "/about", "/style.css", "/ideas.js", "/script.js",
-    "/temperature.js", "/Изображения/myphoto.jpg", "/manifest.json",
+    "/notes.js", "/temperature.js", "/Изображения/myphoto.jpg", "/manifest.json",
     "/Изображения/icon-192.png", "/Изображения/icon-512.png"
 ];
 
@@ -19,7 +19,7 @@ self.addEventListener("activate", function (event) {
     event.waitUntil((async function () {
         const names = await caches.keys();
         for (const name of names) {
-            if (name.startsWith("kapitonova-lab6-") && name !== cacheName) {
+            if (name.startsWith("kapitonova-lab7-") && name !== cacheName) {
                 await caches.delete(name);
             }
         }

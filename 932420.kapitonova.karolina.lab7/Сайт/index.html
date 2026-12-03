@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Лабораторная работа 6, вариант 16 - страница "О себе" со стилями -->
+<!-- Лабораторная работа 7, вариант 16 - страница "О себе" со стилями -->
 <!-- Каролина Капитонова -->
 <html lang="ru">
 <head>
     <meta charset="utf-8">
     <!-- Адаптивность страницы -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Каролина Капитонова — конвертер температур</title>
+    <title>Каролина Капитонова — заметки с тегами</title>
     <meta name="theme-color" content="#c25400">
     <!-- Подключение настроек установки приложения -->
     <link rel="manifest" href="/manifest.json">
@@ -35,6 +35,7 @@
     <!-- Навигационное меню - Flexbox -->
     <nav>
         <ul class="nav-list">
+            <li><a href="#notes">Заметки с тегами</a></li>
             <li><a href="#temperature">Конвертер температур</a></li>
             <li><a href="/about">О себе</a></li>
             <li><a href="#skills">Навыки</a></li>
@@ -47,6 +48,36 @@
 
     <!-- Основной контент -->
     <main>
+        <!-- Заметки хранятся в базе SQLite -->
+        <section id="notes">
+            <h2>Заметки с тегами</h2>
+            <!-- Добавление и редактирование заметки -->
+            <form id="note-form">
+                <label for="note-title">Название</label>
+                <input id="note-title" type="text" required>
+                <label for="note-body">Текст заметки</label>
+                <textarea id="note-body" rows="4"></textarea>
+                <label for="note-tags">Теги через запятую</label>
+                <input id="note-tags" type="text" placeholder="js, учёба">
+                <div class="note-actions">
+                    <button id="note-save" type="submit">Добавить заметку</button>
+                    <button id="note-cancel" type="button" hidden>Отменить</button>
+                </div>
+            </form>
+            <p id="note-message" role="status"></p>
+
+            <!-- Фильтр по одному тегу -->
+            <form id="note-filter">
+                <label for="filter-tag">Поиск по тегу</label>
+                <input id="filter-tag" type="text" placeholder="js">
+                <div class="note-actions">
+                    <button type="submit">Найти</button>
+                    <button id="notes-show-all" type="button">Показать все</button>
+                </div>
+            </form>
+            <div id="note-list"></div>
+        </section>
+
         <!-- Конвертер отправляет данные на сервер -->
         <section id="temperature">
             <h2>Конвертер температур</h2>
@@ -245,6 +276,8 @@
     <script src="script.js"></script>
     <script src="ideas.js"></script>
     <!-- Подключение расчёта температуры и работы формы -->
+    <!-- Работа с заметками через сервер -->
+    <script src="/notes.js"></script>
     <script src="/temperature.js"></script>
     <!-- Подключение service worker для работы без сети -->
     <script>

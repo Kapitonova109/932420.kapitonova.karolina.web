@@ -1,0 +1,121 @@
+/* Цвета и шрифты страницы */
+:root {
+    --main: #ad4600;
+    --dark: #733000;
+    --text: #292622;
+    --background: #f5f4f2;
+    --accent: #ffffff;
+    --border: #dedbd6;
+    --light: #fff1e5;
+    --muted: #625c55;
+    --font: Arial, Helvetica, sans-serif;
+}
+
+/* Общие настройки и ширина содержимого */
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--background); font: 16px/1.5 var(--font); }
+header, nav, main, footer { max-width: 1120px; margin: auto; }
+header { padding: 28px 32px 22px; background: var(--accent); border-top: 5px solid var(--main); }
+header p { margin: 0; color: var(--muted); }
+header p:first-child { color: var(--dark); font-size: .875rem; }
+h1 { font-family: Georgia, serif; font-weight: normal; font-size: 2.5rem; margin: 8px 0; line-height: 1.2; }
+h2 { font-size: 1.2rem; margin: 0 0 20px; }
+h3 { font-size: 1.1rem; margin: 0 0 7px; overflow-wrap: anywhere; }
+nav { padding: 0 32px; display: flex; flex-wrap: wrap; gap: 8px 28px; background: var(--accent); border-bottom: 1px solid var(--border); }
+nav a { display: inline-block; padding: 12px 0; text-decoration: none; font-size: .95rem; }
+a { color: var(--dark); }
+a:hover { color: var(--main); text-decoration: underline; text-underline-offset: 6px; }
+main { padding: 24px 24px 8px; }
+section { background: var(--accent); padding: 24px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; min-width: 0; }
+footer { padding: 12px 32px 28px; color: var(--muted); font-size: .875rem; }
+section > p { color: var(--muted); }
+
+/* Поля формы и состояния кнопок */
+label { display: block; margin-bottom: 6px; font-size: .875rem; font-weight: bold; }
+input, select, textarea, button { font: inherit; max-width: 100%; }
+input, select, textarea { border: 1px solid #8a8177; border-radius: 6px; padding: 9px 12px; background: white; color: var(--text); min-height: 44px; }
+button { cursor: pointer; border: 1px solid var(--main); border-radius: 6px; padding: 10px 18px; background: var(--main); color: white; font-weight: bold; min-height: 44px; }
+button:hover { background: var(--dark); border-color: var(--dark); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 2px solid var(--dark); outline-offset: 3px; }
+.secondary { color: var(--dark); background: white; border-color: var(--border); font-weight: normal; }
+.secondary:hover { color: var(--dark); background: var(--light); border-color: var(--main); }
+.toolbar, .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.toolbar button { margin-left: auto; }
+.actions { margin-top: 14px; gap: 8px; }
+#period-label { margin: 14px 0 20px; font-size: .875rem; }
+#message:empty, #form-error:empty { display: none; }
+#form-error { color: #a32020; }
+
+/* Сводная статистика и расположение основных блоков */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--light); border-radius: 8px; padding: 18px 0; }
+.stats > div { padding: 0 24px; }
+.stats > div + div { border-left: 1px solid #d5bca7; }
+.stats span { color: var(--dark); font-size: 2rem; font-weight: bold; line-height: 1.2; overflow-wrap: anywhere; }
+.stats p { color: var(--muted); font-size: .875rem; margin: 4px 0 0; }
+.layout { display: grid; grid-template-columns: 1.12fr 1fr; gap: 20px; align-items: start; }
+.log { padding: 18px 0; border-top: 1px solid var(--border); }
+.log:first-child { padding-top: 0; border-top: 0; }
+.log:last-child { padding-bottom: 0; }
+.log p { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log time { color: var(--muted); font-size: .875rem; }
+.log time + p { color: var(--dark); font-weight: bold; }
+.log .actions button { padding: 7px 12px; min-height: 38px; font-size: .875rem; }
+#logs-list > p, #books-list > p { color: var(--muted); background: var(--background); border-radius: 8px; padding: 24px; margin: 0; }
+.books { display: flex; flex-wrap: wrap; gap: 16px; }
+.book { flex: 1 1 260px; padding: 20px; border: 1px solid var(--border); border-radius: 8px; min-width: 0; }
+.book p { margin: 8px 0 0; color: var(--muted); font-size: .875rem; }
+progress { display: block; appearance: none; width: 100%; height: 10px; border: 0; border-radius: 6px; overflow: hidden; background: #e8e5e0; accent-color: var(--main); margin: 16px 0 10px; }
+progress::-webkit-progress-bar { background: #e8e5e0; border-radius: 6px; }
+progress::-webkit-progress-value { background: var(--main); border-radius: 6px; }
+progress::-moz-progress-bar { background: var(--main); border-radius: 6px; }
+
+/* Календарь с понедельника по воскресенье */
+#calendar-section > p, #books-section > p { font-size: .875rem; margin: -8px 0 20px; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.weekday { text-align: center; color: var(--muted); font-size: .875rem; padding-bottom: 7px; }
+.day { padding: 8px 2px; min-height: 62px; text-align: center; background: var(--background); border: 1px solid transparent; border-radius: 6px; }
+.day strong { display: block; font-size: .95rem; font-weight: normal; }
+.day small { display: block; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.day.read { background: var(--light); }
+.day.read strong, .day.read small { color: var(--dark); font-weight: bold; }
+.day.today { border-color: var(--main); }
+
+/* Окно не выходит за границы экрана, длинную форму можно прокрутить */
+dialog { width: min(480px, calc(100% - 24px)); max-height: 90vh; overflow-y: auto; padding: 28px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); box-shadow: 0 16px 64px rgb(0 0 0 / 18%); }
+dialog::backdrop { background: rgb(25 20 15 / 50%); }
+dialog input, dialog textarea { width: 100%; margin-bottom: 14px; }
+dialog .actions { justify-content: flex-end; }
+.hint { color: var(--muted); font-size: .875rem; margin: -4px 0 14px; }
+
+/* На средней ширине основные блоки располагаются друг под другом */
+@media (min-width: 851px) {
+    #logs-list { max-height: 430px; overflow-y: auto; padding-right: 12px; scrollbar-width: thin; }
+}
+
+@media (max-width: 850px) {
+    .layout { grid-template-columns: 1fr; gap: 0; }
+    .calendar { gap: 8px; }
+}
+
+/* На узком экране поля занимают всю ширину, статистика остаётся компактной */
+@media (max-width: 540px) {
+    header { padding: 22px 20px 18px; }
+    h1 { font-size: 2rem; }
+    header p:last-child { font-size: .875rem; }
+    nav { padding: 0 20px; gap: 8px 20px; }
+    main { padding: 16px 12px 0; }
+    section { padding: 18px; margin-bottom: 14px; }
+    h2 { font-size: 1.1rem; }
+    .toolbar > div, .toolbar button { width: 100%; }
+    .toolbar input, .toolbar select { width: 100%; }
+    .stats { padding: 14px 0; }
+    .stats > div { padding: 0 8px; }
+    .stats span { font-size: 1.6rem; }
+    .stats p { font-size: .875rem; line-height: 1.3; }
+    .calendar { gap: 4px; }
+    .day { min-height: 60px; padding: 7px 1px; }
+    footer { padding: 12px 20px 24px; }
+    dialog { padding: 20px; }
+}

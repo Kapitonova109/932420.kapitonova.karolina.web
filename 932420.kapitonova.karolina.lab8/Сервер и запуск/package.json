@@ -1,7 +1,7 @@
 {
-  "name": "kapitonova-lab7",
+  "name": "kapitonova-lab8",
   "version": "1.0.0",
-  "description": "ЛР №7. Заметки с тегами, вариант 16",
+  "description": "ЛР №8. Трекер чтения книг, вариант 16",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

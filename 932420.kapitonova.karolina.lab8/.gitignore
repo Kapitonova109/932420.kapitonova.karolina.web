@@ -1,0 +1,4 @@
+node_modules/
+reading.db-journal
+reading.db-wal
+reading.db-shm

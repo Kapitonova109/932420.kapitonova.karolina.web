@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер чтения — Каролина Капитонова</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="reading.js" defer></script>
+</head>
+<body>
+    <header>
+        <p>Каролина Капитонова</p>
+        <h1>Трекер чтения книг</h1>
+        <p>Записывайте прочитанные страницы и следите за своим прогрессом.</p>
+    </header>
+    <nav aria-label="Разделы страницы">
+        <a href="#journal">Записи</a>
+        <a href="#calendar-section">Календарь</a>
+        <a href="#books-section">Прогресс книг</a>
+    </nav>
+    <main>
+        <!-- Выбор даты определяет неделю или месяц для всех данных периода -->
+        <section aria-labelledby="period-title">
+            <h2 id="period-title">Моё чтение</h2>
+            <div class="toolbar">
+                <div><label for="period">Период</label><select id="period"><option value="week">Неделя</option><option value="month" selected>Месяц</option></select></div>
+                <div><label for="reference-date">Дата внутри периода</label><input id="reference-date" type="date" required></div>
+                <button id="add-log" type="button">Добавить запись</button>
+            </div>
+            <p id="period-label"></p>
+            <p id="message" role="status" aria-live="polite"></p>
+            <div class="stats">
+                <div><span id="total-pages">0</span><p>страниц за период</p></div>
+                <div><span id="reading-days">0</span><p>дней чтения</p></div>
+                <div><span id="book-count">0</span><p>книг за период</p></div>
+            </div>
+        </section>
+        <div class="layout">
+            <section id="journal" aria-labelledby="journal-title">
+                <h2 id="journal-title">Записи о чтении</h2>
+                <div id="logs-list" tabindex="0" role="region" aria-labelledby="journal-title"></div>
+            </section>
+            <!-- Календарь показывает страницы по дням выбранного периода -->
+            <section id="calendar-section" aria-labelledby="calendar-title">
+                <h2 id="calendar-title">Календарь чтения</h2>
+                <p>В каждой ячейке указаны дата и прочитанные страницы.</p>
+                <div id="calendar" class="calendar" aria-label="Дни чтения"></div>
+            </section>
+        </div>
+        <section id="books-section" aria-labelledby="books-title">
+            <h2 id="books-title">Прогресс по книгам</h2>
+            <p>Все прочитанные страницы по каждой книге, независимо от выбранного периода.</p>
+            <div id="books-list" class="books"></div>
+        </section>
+    </main>
+    <footer>Каролина Капитонова · Группа 932420 · Лабораторная работа №8</footer>
+
+    <!-- Модальное окно используется для добавления и изменения записи -->
+    <dialog id="log-dialog" aria-labelledby="dialog-title">
+        <form id="log-form">
+            <h2 id="dialog-title">Добавить запись</h2>
+            <label for="book-title">Название книги</label>
+            <input id="book-title" name="book_title" list="book-names" required maxlength="200" autofocus>
+            <datalist id="book-names"></datalist>
+            <label for="total-pages-input">Всего страниц в книге</label>
+            <input id="total-pages-input" name="total_pages" type="number" min="1" max="1000000" step="1" required>
+            <p class="hint">Для книги с тем же названием используется общий объём.</p>
+            <label for="pages-read">Прочитано за этот день</label>
+            <input id="pages-read" name="pages_read" type="number" min="1" max="1000000" step="1" required>
+            <label for="reading-date">Дата чтения</label>
+            <input id="reading-date" name="date" type="date" required>
+            <label for="notes">Заметки</label>
+            <textarea id="notes" name="notes" rows="3" maxlength="3000"></textarea>
+            <p id="form-error" role="alert"></p>
+            <div class="actions">
+                <button id="save-log" type="submit">Сохранить</button>
+                <button id="cancel-log" type="button" class="secondary">Отмена</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
